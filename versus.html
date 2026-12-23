@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>친구와 대전 - 쌓아라! 포켓몬 타워!</title>
+<meta property="og:title" content="쌓아라! 포켓몬 타워! 친구와 대전">
+<meta property="og:description" content="같은 탑에 번갈아 쌓고, 무너뜨린 사람이 집니다. 링크를 열면 바로 들어갑니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/versus.css?v=5">
+</head>
+<body>
+<header>
+  <div>
+    <h1>친구와 대전</h1>
+    <p class="maker">제작 JH</p>
+  </div>
+  <dl>
+    <div class="score"><dt id="scoreName">쌓은 수</dt><dd id="score">0</dd></div>
+    <div><dt>나 : 친구</dt><dd id="wins">0 : 0</dd></div>
+  </dl>
+  <div class="tools">
+    <button id="mute" type="button" aria-pressed="false">소리 켬</button>
+    <button id="leave" type="button">나가기</button>
+  </div>
+</header>
+
+<main class="waiting">
+  <canvas id="canvas" aria-label="게임 화면"></canvas>
+  <p id="turn"><span id="turnText" role="status"></span><b id="time" aria-hidden="true"></b></p>
+  <figure id="rival" hidden><canvas id="rivalCanvas" aria-hidden="true"></canvas><figcaption id="rivalText"></figcaption></figure>
+  <div id="brief" hidden><b id="briefName"></b><span id="briefRule"></span><b id="briefCount"></b></div>
+  <div class="next"><span>다음</span><canvas id="next" width="144" height="144" aria-hidden="true"></canvas><b id="nextName"></b><span id="nextHeight"></span></div>
+  <p id="toast" role="status"></p>
+  <button id="rotate" type="button" aria-label="45도 돌리기">돌리기</button>
+
+  <section id="loading" class="panel"><p id="loadingText">포켓몬을 불러오는 중</p></section>
+
+  <section id="lobby" class="panel" hidden>
+    <h2>친구와 대전</h2>
+    <fieldset id="modes">
+      <legend>대전 방식</legend>
+      <label><input type="radio" name="mode" value="turn" checked><b>번갈아 쌓기</b><span>한 탑을 무너뜨리면 져요</span></label>
+      <label><input type="radio" name="mode" value="count"><b>많이 쌓기</b><span>각자 더 많이 쌓으면 이겨요</span></label>
+      <label><input type="radio" name="mode" value="height"><b>높이 경주</b><span>각자 5m에 먼저 닿으면 이겨요</span></label>
+    </fieldset>
+    <button id="back" type="button" hidden>내 방으로 돌아가기</button>
+    <button id="create" type="button">초대 코드 만들기</button>
+    <p id="lobbyStatus" role="status"></p>
+    <form id="codeForm" class="row">
+      <input id="codeInput" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="받은 코드 6자리" aria-label="받은 초대 코드">
+      <button type="submit">입장</button>
+    </form>
+    <button id="home" type="button" class="plain">처음 화면으로</button>
+  </section>
+
+  <section id="invite" class="panel" hidden>
+    <h2>친구 초대하기</h2>
+    <p>초대 코드<b id="code"></b></p>
+    <input id="link" readonly aria-label="초대 링크">
+    <button id="send" type="button">링크 보내기</button>
+    <button id="copy" type="button">링크 복사</button>
+    <p id="inviteStatus" role="status"></p>
+  </section>
+
+  <section id="join" class="panel" hidden>
+    <h2>방에 들어가는 중</h2>
+    <p id="joinStatus" role="status"></p>
+    <button id="ownRoom" type="button" class="plain">내가 방 만들기</button>
+  </section>
+
+  <section id="overPanel" class="panel" hidden>
+    <h2 id="result"></h2>
+    <p id="overReason"></p>
+    <p class="final"><b id="finalScore">0</b><span id="finalUnit">마리</span></p>
+    <label id="nextModeRow">다음 판 <select id="nextMode"><option value="turn">번갈아 쌓기</option><option value="count">많이 쌓기</option><option value="height">높이 경주</option></select></label>
+    <button id="again" type="button">한 판 더</button>
+    <p id="againStatus" role="status"></p>
+  </section>
+
+  <section id="leftPanel" class="panel" hidden>
+    <h2 id="leftTitle"></h2>
+    <p id="leftText"></p>
+    <button id="newRoom" type="button">새로 시작하기</button>
+  </section>
+</main>
+
+<script src="js/lib/matter.min.js"></script>
+<script src="js/lib/peerjs.min.js"></script>
+<script src="js/animals.js?v=6"></script>
+<script src="js/colliders.js?v=6"></script>
+<script src="js/sprites.js?v=6"></script>
+<script src="js/background.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/game.js?v=6"></script>
+<script src="js/ui.js?v=5"></script>
+<script src="js/net.js?v=8"></script>
+<script src="js/versus.js?v=8"></script>
+</body>
+</html>

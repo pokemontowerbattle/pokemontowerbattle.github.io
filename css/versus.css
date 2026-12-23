@@ -1,0 +1,43 @@
+/* 친구와 대전 화면에만 쓰는 모양. 나머지는 style.css 를 그대로 씁니다 */
+#turn {
+  position: absolute; top: 14px; left: 16px; max-width: calc(100% - 160px); padding: 8px 14px; pointer-events: none;
+  font-size: 18px; word-break: keep-all; background: var(--paper); border: 3px solid var(--ink); border-radius: 6px;
+}
+#turn.mine { background: var(--red); color: var(--paper); }
+#time { margin-left: 10px; font-size: 26px; line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
+#time:empty { display: none; }
+#turn.hurry { background: var(--yellow); color: var(--red); }
+#turn.blank, main.watching #rotate, main.waiting #rotate, main.waiting .next, main.waiting #turn { display: none; }
+.panel p { word-break: keep-all; }
+#code { display: block; font-size: 44px; line-height: 1.1; font-weight: 400; letter-spacing: 4px; color: var(--red); user-select: text; -webkit-user-select: text; }
+#codeForm button { flex: none; min-height: 48px; padding: 0 16px; }
+#codeInput { flex: 1; min-width: 0; }
+#link, #codeInput {
+  width: 100%; min-height: 44px; padding: 0 10px; font: inherit; font-size: 16px; color: var(--ink);
+  background: #fff; border: 3px solid var(--ink); border-radius: 6px; user-select: text; -webkit-user-select: text;
+}
+#againStatus:empty, #lobbyStatus:empty { display: none; }
+
+/* 대전 방식 고르기 */
+#lobby { max-height: calc(100% - 16px); overflow-y: auto; padding: 16px 20px; gap: 10px; }
+#modes { display: grid; gap: 6px; padding: 0; border: 0; text-align: left; }
+#modes legend { position: absolute; clip-path: inset(50%); }
+#modes label { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 6px 10px; border: 3px solid transparent; border-radius: 6px; cursor: pointer; }
+#modes label:has(:checked) { border-color: var(--ink); background: #ffefb0; }
+#modes input { grid-row: 1 / 3; width: 18px; height: 18px; accent-color: var(--red); }
+#modes b { font-size: 18px; line-height: 1.2; font-weight: 400; }
+#modes span { font-size: 14px; line-height: 1.3; word-break: keep-all; }
+#nextMode { min-height: 40px; padding: 0 8px; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 6px; }
+
+/* 각자 쌓는 방식: 친구 탑 */
+#rival { position: absolute; left: 16px; top: 80px; width: clamp(104px, 28vw, 220px); height: clamp(150px, 34vh, 320px); margin: 0; pointer-events: none; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: #4fb4f2; }
+#rival canvas { display: block; width: 100%; height: 100%; }
+#rival figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 4px; text-align: center; font-size: 14px; line-height: 1.3; word-break: keep-all; background: var(--paper); }
+#rival.big { left: 50%; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); height: calc(100% - 100px); }
+main.over #rival, main.waiting #rival { display: none; }
+#turn.wide { max-width: calc(100% - 32px); }
+#rival.big ~ .next { display: none; }
+#brief { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; gap: 4px; width: min(320px, calc(100% - 40px)); padding: 16px; text-align: center; word-break: keep-all; pointer-events: none; background: var(--paper); border: 4px solid var(--ink); border-radius: 10px; }
+#brief b { font-size: 26px; line-height: 1.2; font-weight: 400; }
+#briefCount { font-size: 56px !important; line-height: 1 !important; color: var(--red); }
+@media (max-height: 480px) { #rival { top: 70px; height: calc(100% - 84px); } #rival.big { height: calc(100% - 78px); } }
