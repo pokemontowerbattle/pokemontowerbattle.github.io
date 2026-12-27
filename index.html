@@ -6,7 +6,7 @@
 <meta name="claude:search" content="포켓몬을 하나씩 떨어뜨려 바다에 빠지지 않게 높이 쌓는 물리 퍼즐 게임. 좌우로 조준하고 돌려서 떨어뜨리며, 쌓은 마리 수와 최고 기록을 겨룬다. 동물 타워배틀 방식의 캐주얼 게임으로, 혼자 하거나 초대 코드로 친구와 1:1로 겨룬다. 픽셀 그림.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <header>
@@ -42,6 +42,32 @@
     <button id="versus" type="button">친구와 대전</button>
     <p>대전은 번갈아 쌓기, 많이 쌓기,<br>높이 경주 중에서 골라요</p>
   </section>
+
+  <p id="notice">비공식·비영리 팬게임 · <button id="creditsOpen" type="button">출처 보기</button></p>
+
+  <dialog id="credits" class="panel" aria-labelledby="creditsTitle">
+    <h2 id="creditsTitle">안내와 출처</h2>
+    <div class="scroll" tabindex="0">
+      <p>개인이 취미로 만든 비공식·비영리 팬게임입니다. 닌텐도, 크리처스, 게임프리크, 주식회사 포켓몬과 관계가 없습니다.</p>
+      <p>포켓몬 관련 이름, 그림, 소리의 권리는 닌텐도, 크리처스, 게임프리크에 있습니다.</p>
+      <p>그림, 소리, 글꼴은 팬게임 '포켓몬 레조넌스'(Boying)에서 가져왔고, 원래 출처는 아래와 같습니다.</p>
+      <dl>
+        <dt>포켓몬 그림</dt>
+        <dd>Animated Pokemon System (Lucidious89). 그림: Luka S.J., Smogon Sprite Project 참여자, Sprites Animados 플러그인 제작진, Regis, Rod, kayzering</dd>
+        <dt>발판</dt>
+        <dd>HGSS for RMXP (SirMalo)</dd>
+        <dt>바다</dt>
+        <dd>레조넌스에 든 HGSS Sea, HGSS Waves 타일 (개별 제작자는 확인하지 못함)</dd>
+        <dt>울음소리와 효과음</dt>
+        <dd>포켓몬 게임 원작 소리. PokéRogue(Pagefault Games) 배포본이며, 울음소리는 Pokémon Showdown을 거침</dd>
+        <dt>글꼴</dt>
+        <dd>Galmuri © 2019-2024 Lee Minseo (quiple), SIL Open Font License 1.1</dd>
+        <dt>프로그램</dt>
+        <dd>Matter.js, PeerJS (MIT License)</dd>
+      </dl>
+    </div>
+    <button id="creditsClose" type="button">닫기</button>
+  </dialog>
 
   <section id="pausePanel" class="panel" hidden>
     <h2>일시정지</h2>
@@ -80,6 +106,6 @@
 <script src="js/game.js?v=6"></script>
 <script src="js/ui.js?v=5"></script>
 <script src="js/share.js"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
