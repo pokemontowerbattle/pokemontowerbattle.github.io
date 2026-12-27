@@ -159,6 +159,10 @@
     });
     click('solo', play);
     click('versus', () => { location.href = 'versus.html'; });
+    const credits = $('credits');
+    click('creditsOpen', () => credits.showModal());
+    click('creditsClose', () => credits.close());
+    credits.addEventListener('click', e => { if (e.target === credits) credits.close(); });   // 창 바깥을 누르면 닫습니다
     $('home').hidden = false;
     ['drop', 'over', 'record', 'select', 'morph'].forEach(name => sound.prepare(name + '.wav'));
     sound.prepare('land.wav', 4);

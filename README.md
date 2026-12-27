@@ -92,10 +92,14 @@
 `Graphics/Pokemon/Front` 의 PNG 1,650장은 모두 투명 배경이며, 그중 모양이 다양한 58마리를 골랐고, 데덴네, 메타몽, 켈리몬, 조로아크와 희귀 포켓몬 3마리를 더했습니다.
 원본은 프레임이 가로로 이어진 시트이고 게임은 첫 프레임을 씁니다.
 
-- 스프라이트: Lucidious89 "Animated Pokemon System" (Luka S.J., Smogon Sprite Project 외)
-- 발판과 바다: 레조넌스의 `NatureRMXP.png`, `HGSS Sea.png`, `HGSS Waves.png` 타일에서 필요한 부분을 이어 붙임(원본은 `assets/background/`)
-- 울음소리와 효과음: PokéRogue / Pokémon Showdown 배포본
+첫 화면 아래 "출처 보기" 에도 같은 내용이 나옵니다. 에셋을 바꾸면 `index.html` 의 `id="credits"` 도 함께 고치세요.
+
+- 스프라이트: Lucidious89 "Animated Pokemon System" (Luka S.J., Smogon Sprite Project 참여자, "Sprites Animados" 플러그인 제작진, Regis, Rod, kayzering)
+- 발판: SirMalo "HGSS for RMXP" 의 `NatureRMXP.png` 에서 필요한 부분을 이어 붙임(원본은 `assets/background/`)
+- 바다: 레조넌스의 `HGSS Sea.png`, `HGSS Waves.png` 타일. 개별 제작자는 확인하지 못함
+- 울음소리와 효과음: 포켓몬 게임 원작 소리의 PokéRogue(Pagefault Games) 배포본. 울음소리는 Pokémon Showdown 을 거침
 - 글꼴: Galmuri, © 2019-2024 Lee Minseo (quiple), SIL Open Font License 1.1
 - 물리엔진: Matter.js 0.20.0, MIT
+- 대전 연결: PeerJS, MIT
 
-비공식 팬 게임입니다. 포켓몬 관련 권리는 Nintendo, Creatures Inc., GAME FREAK inc. 에 있으며 상업적으로 쓸 수 없습니다.
+비공식·비영리 팬게임이며 닌텐도, 크리처스, 게임프리크, 주식회사 포켓몬과 관계가 없습니다. 포켓몬 관련 권리는 Nintendo, Creatures Inc., GAME FREAK inc. 에 있으며 상업적으로 쓸 수 없습니다.

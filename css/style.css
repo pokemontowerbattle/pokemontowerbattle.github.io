@@ -70,6 +70,21 @@ main { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 #shareStatus:empty { display: none; }
 .panel .plain { background: transparent; min-height: 44px; font-size: 16px; }
 main.over .next, main.over #rotate, main.home .next, main.home #rotate, main.home #hint { display: none; }
+
+/* 첫 화면 아래의 팬게임 안내와 출처 창 */
+#notice { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13px; line-height: 18px; color: rgba(255,253,245,.9); text-shadow: 0 0 3px var(--ink), 0 1px 2px var(--ink); pointer-events: none; }
+#notice button { min-height: 44px; padding: 20px 4px 6px; line-height: inherit; text-shadow: inherit; font-size: inherit; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; pointer-events: auto; }
+main:not(.home) #notice { display: none; }
+#credits { position: fixed; width: min(440px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 20px; color: inherit; grid-template-rows: auto minmax(0, 1fr) auto; }
+#credits:not([open]) { display: none; }
+#credits::backdrop { background: rgba(29,43,79,.5); }
+#credits h2 { font-size: 24px; }
+.scroll { overflow-y: auto; text-align: left; font-size: 14px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.scroll p { margin-bottom: 10px; }
+.scroll dl { display: block; }
+.scroll dt { margin-top: 10px; font-size: 14px; color: var(--red); }
+.scroll dd { font-size: 14px; line-height: 1.5; }
+
 .final { font-size: 20px; }
 .final b { font-size: 64px; line-height: 1; font-weight: 400; color: var(--red); margin-right: 6px; }
 #finalBest.record { justify-self: center; padding: 2px 12px; background: var(--red); color: var(--paper); border-radius: 4px; }
@@ -89,6 +104,7 @@ main.over .next, main.over #rotate, main.home .next, main.home #rotate, main.hom
   header { padding: 2px 16px; }
   .score dd { font-size: 26px; }
   .next canvas { width: 52px; height: 52px; }
+  main.home #notice { background: linear-gradient(transparent 16px, rgba(29,43,79,.65) 16px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 370px) { h1 { font-size: 16px; } .tools { gap: 2px; } .tools button { padding: 0 5px; } }
